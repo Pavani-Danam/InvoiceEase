@@ -1,8 +1,8 @@
-﻿CREATE DATABASE IF NOT EXISTS smartdocs_invoices
+CREATE DATABASE IF NOT EXISTS invoiceease_invoices
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE smartdocs_invoices;
+USE invoiceease_invoices;
 
 CREATE TABLE IF NOT EXISTS upload_batches (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

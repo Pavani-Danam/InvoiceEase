@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.smartdocs</groupId>
+    <groupId>com.invoiceease</groupId>
     <artifactId>invoice-verification-backend</artifactId>
     <version>0.1.0</version>
     <name>invoice-verification-backend</name>
