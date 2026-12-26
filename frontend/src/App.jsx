@@ -33,19 +33,19 @@ function getExtension(filename = "") {
 function isFilledValue(val) {
   if (val === null || val === undefined) return false;
   const s = String(val).trim();
-  return s !== "" && s !== "—" && s !== "-" && s.toLowerCase() !== "null" && s.toLowerCase() !== "n/a";
+  return s !== "" && s !== "â€”" && s !== "-" && s.toLowerCase() !== "null" && s.toLowerCase() !== "n/a";
 }
 
 function formatMoney(amount, currency) {
   if (!isFilledValue(amount) || Number.isNaN(Number(amount))) {
-    return "—";
+    return "â€”";
   }
   const num = Number(amount);
   const formatted = num.toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  if (currency === "INR") return `₹${formatted}`;
+  if (currency === "INR") return `â‚¹${formatted}`;
   if (currency === "USD") return `$${formatted}`;
   return currency ? `${currency} ${formatted}` : formatted;
 }
@@ -216,7 +216,7 @@ export default function App() {
             );
             if (invalidFiles.length > 0) {
               setInvalidDocWarning(
-                `Invalid document — this file is not an invoice: ${invalidFiles.map((f) => f.originalFilename).join(", ")}`
+                `Invalid document â€” this file is not an invoice: ${invalidFiles.map((f) => f.originalFilename).join(", ")}`
               );
             }
             await fetchInvoices({ silent: true });
@@ -535,7 +535,7 @@ export default function App() {
       setEditSaveMessage("Extracted fields saved and re-validated deterministically on backend.");
       await fetchInvoices({ silent: true });
     } catch (err) {
-      setEditSaveError(`${err?.message || "Save failed."} Your edits are preserved—fix the value or retry.`);
+      setEditSaveError(`${err?.message || "Save failed."} Your edits are preservedâ€”fix the value or retry.`);
     } finally {
       setSavingEdits(false);
     }
@@ -582,7 +582,7 @@ export default function App() {
       setReviewNotes("");
       await fetchInvoices({ silent: true });
     } catch (err) {
-      setReviewError(`${err?.message || "Could not record review decision."} Your inputs are preserved—retry.`);
+      setReviewError(`${err?.message || "Could not record review decision."} Your inputs are preservedâ€”retry.`);
     } finally {
       setSubmittingReview(false);
     }
@@ -923,7 +923,7 @@ export default function App() {
                   <span>InvoiceEase Accounts Workspace</span>
                 </div>
 
-                <h1 style={{ margin: "14px 0 10px", fontSize: "30px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.02em" }}>SmartEase</h1>
+                <h1 style={{ margin: "14px 0 10px", fontSize: "30px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.02em" }}>InvoiceEase</h1>
 
                 <p style={{ margin: "0 0 22px", fontSize: "14px", color: "var(--text-secondary)", maxWidth: "560px" }}>
                   Upload PDF and image invoices, extract key billing details, flag incomplete or mismatched entries for review, and prevent duplicate submissions before payment tracking.
@@ -1101,9 +1101,9 @@ export default function App() {
               }}
             >
               <div>
-                <h1 style={{ margin: 0, fontSize: "24px", fontWeight: 600, letterSpacing: "-0.02em" }}>SmartEase</h1>
+                <h1 style={{ margin: 0, fontSize: "24px", fontWeight: 600, letterSpacing: "-0.02em" }}>InvoiceEase</h1>
                 <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>
-                  InvoiceEase Pre-Payment Verification Desk — Multi-currency (INR ₹ / USD $) extraction &amp; arithmetic audit before human review
+                  InvoiceEase Pre-Payment Verification Desk â€” Multi-currency (INR â‚¹ / USD $) extraction &amp; arithmetic audit before human review
                 </p>
               </div>
 
@@ -1348,10 +1348,10 @@ export default function App() {
                         >
                           <div style={{ minWidth: 0 }}>
                             <div style={{ fontSize: "13px", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                              #{inv?.invoiceId} · {inv.vendorName || inv.originalFilename}
+                              #{inv?.invoiceId} Â· {inv.vendorName || inv.originalFilename}
                             </div>
                             <div className="mono-num" style={{ fontSize: "11px", color: "var(--text-secondary)" }}>
-                              {inv.invoiceNumber || "—"} · {inv.originalFilename}
+                              {inv.invoiceNumber || "â€”"} Â· {inv.originalFilename}
                             </div>
                           </div>
                           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
@@ -1416,10 +1416,10 @@ export default function App() {
                         >
                           <div style={{ minWidth: 0 }}>
                             <div style={{ fontSize: "13px", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                              #{inv?.invoiceId} · {inv.vendorName || inv.originalFilename}
+                              #{inv?.invoiceId} Â· {inv.vendorName || inv.originalFilename}
                             </div>
                             <div className="mono-num" style={{ fontSize: "11px", color: "var(--text-secondary)" }}>
-                              {inv.invoiceNumber || "—"} · {inv.originalFilename}
+                              {inv.invoiceNumber || "â€”"} Â· {inv.originalFilename}
                             </div>
                           </div>
                           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
@@ -1584,7 +1584,7 @@ export default function App() {
                         style={{ padding: "7px 10px", borderRadius: "6px", border: "1px solid var(--border-hairline)", fontSize: "13px" }}
                       >
                         <option value="ALL">All Currencies</option>
-                        <option value="INR">INR (₹)</option>
+                        <option value="INR">INR (â‚¹)</option>
                         <option value="USD">USD ($)</option>
                       </select>
 
@@ -1738,17 +1738,17 @@ export default function App() {
                                 <td style={{ padding: "10px 12px" }}>
                                   <div style={{ fontWeight: 600 }}>{inv.vendorName || "Unextracted / Unknown Vendor"}</div>
                                   <div className="mono-num" style={{ fontSize: "11px", color: "var(--text-secondary)" }}>
-                                    #{inv?.invoiceId} · {inv.originalFilename}
+                                    #{inv?.invoiceId} Â· {inv.originalFilename}
                                   </div>
                                 </td>
                                 <td className="mono-num" style={{ padding: "10px 12px" }}>
-                                  {isFilledValue(inv.invoiceNumber) ? inv.invoiceNumber : "—"}
+                                  {isFilledValue(inv.invoiceNumber) ? inv.invoiceNumber : "â€”"}
                                 </td>
                                 <td className="mono-num" style={{ padding: "10px 12px" }}>
-                                  {isFilledValue(inv.invoiceDate) ? inv.invoiceDate : "—"}
+                                  {isFilledValue(inv.invoiceDate) ? inv.invoiceDate : "â€”"}
                                 </td>
                                 <td className="mono-num" style={{ padding: "10px 12px" }}>
-                                  {isFilledValue(inv.currency) ? inv.currency : "—"}
+                                  {isFilledValue(inv.currency) ? inv.currency : "â€”"}
                                 </td>
                                 <td className="mono-num" style={{ padding: "10px 12px", textAlign: "right", fontWeight: 600 }}>
                                   {formatMoney(inv.totalAmount, inv.currency)}
@@ -1824,12 +1824,12 @@ export default function App() {
                   <div>
                     <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 600 }}>
                       {selectedInvoice
-                        ? `Invoice #${selectedInvoice?.invoiceId ?? selectedInvoice?.id ?? "—"} — ${selectedInvoice.originalFilename || "Verification Dossier"}`
+                        ? `Invoice #${selectedInvoice?.invoiceId ?? selectedInvoice?.id ?? "â€”"} â€” ${selectedInvoice.originalFilename || "Verification Dossier"}`
                         : "Invoice Verification Dossier"}
                     </h3>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", fontSize: "12px", color: "var(--text-secondary)", marginTop: "4px" }}>
-                      <span>Processing Status: <strong>{selectedInvoice?.processingStatus || "—"}</strong></span>
-                      <span>Validation Outcome: <strong>{selectedInvoice?.validationOutcomeLabel || selectedInvoice?.validationOutcome || "—"}</strong></span>
+                      <span>Processing Status: <strong>{selectedInvoice?.processingStatus || "â€”"}</strong></span>
+                      <span>Validation Outcome: <strong>{selectedInvoice?.validationOutcomeLabel || selectedInvoice?.validationOutcome || "â€”"}</strong></span>
                       <span>Human Review Status: <strong>{formatReviewStatus(selectedInvoice?.reviewStatus)}</strong></span>
                       <span>Payment Status: <strong>{selectedInvoice?.paymentStatus === "PAID" ? "Paid" : "Not Paid"}</strong></span>
                       <span>Extraction Source: <strong>{selectedInvoice?.extractionSource || "Not recorded"}</strong></span>
