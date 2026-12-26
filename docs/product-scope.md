@@ -1,4 +1,4 @@
-﻿# Product Scope — The Invoice That Almost Got Paid
+# Product Scope — InvoiceEase
 
 ## 1. Problem Statement & Target Users
 - **The Problem:** Accounts payable and operations employees receive large volumes of vendor invoices as digital PDFs and scanned images. Manually verifying line-item math, tax totals, missing purchase orders, suspicious dates, and duplicate submissions across hundreds of files is slow and error-prone. A single missed calculation error or duplicate invoice can cause an erroneous payment.

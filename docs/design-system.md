@@ -1,4 +1,4 @@
-﻿# Design System — The Invoice That Almost Got Paid
+# Design System — InvoiceEase
 
 ## 1. Visual Concept: "Editorial Audit Desk"
 - **Design Metaphor:** Inspired by high-clarity financial audit ledgers and precision editorial print—warm archival paper surfaces paired with crisp ink typography, tabular numbers, and high-contrast semantic stamps.
@@ -45,7 +45,7 @@
 ## 5. Key Screen Designs & States
 
 ### A. Top Command Bar & KPI Summary Strip
-- **Header:** App title *"The Invoice That Almost Got Paid"* with a persistent subtitle banner: *"Pre-Payment Verification Desk — No payments are executed by this system."*
+- **Header:** App title *"InvoiceEase"* with a persistent subtitle banner: *"Pre-Payment Verification Desk — No payments are executed by this system."*
 - **5 Metric Cards:** `Total Invoices`, `Processing`, `Needs Human Review`, `No Issues Detected`, `Failed`. Clicking any card filters the ledger table immediately.
 
 ### B. Bulk Upload Dropzone & Live Batch Progress Monitor

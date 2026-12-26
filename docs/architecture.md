@@ -1,4 +1,4 @@
-﻿# System Architecture — The Invoice That Almost Got Paid
+# System Architecture — InvoiceEase
 
 ## 1. High-Level Architecture Overview
 The system follows a clean three-tier architecture with local file storage and asynchronous batch workers—avoiding heavy external infrastructure (no Kafka, Redis, or Kubernetes required) while handling 200–300 files reliably:

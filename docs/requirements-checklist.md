@@ -1,4 +1,4 @@
-﻿# Requirements Audit Checklist — The Invoice That Almost Got Paid
+# Requirements Audit Checklist — InvoiceEase
 
 Audited against the SmartDocs challenge scope (`docs/product-scope.md`), recorded test and runtime evidence (`docs/verification-log.md`), repository files, and current step status. This application supports human invoice review only and does not automatically approve invoices or execute payments.
 

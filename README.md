@@ -1,4 +1,4 @@
-﻿# The Invoice That Almost Got Paid
+# InvoiceEase
 
 Full-stack vendor invoice extraction, deterministic validation, and human-review workflow built with a Java 21 / Spring Boot 3.3.5 backend (`invoice-verification-backend`), MySQL, and a React + Vite frontend.
 
