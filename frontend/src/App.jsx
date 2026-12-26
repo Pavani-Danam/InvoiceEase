@@ -459,28 +459,33 @@ export default function App() {
   }, []);
 
   const handleInspectInvoice = useCallback(async (row) => {
+    const targetId = row?.invoiceId ?? row?.id;
     setEditSaveMessage("");
     setEditSaveError("");
     setReviewMessage("");
     setReviewError("");
     setDetailError("");
+    setSelectedInvoice(row);
+    setEditForm(buildEditFormState(row));
     setDetailLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/invoices/${row?.invoiceId}/extracted`);
+      const res = await fetch(`${API_BASE}/api/invoices/${targetId}/extracted`);
       if (!res.ok) {
         throw new Error(`Could not load invoice details (HTTP ${res.status})`);
       }
       const data = await res.json();
-      setSelectedInvoice(data);
-      setEditForm(buildEditFormState(data));
-      if (data.reviewStatus && data.reviewStatus !== "NOT_REVIEWED") {
-        setReviewDecisionChoice(data.reviewStatus);
+      const merged = { ...row, ...data, invoiceId: data?.invoiceId ?? data?.id ?? targetId };
+      setSelectedInvoice(merged);
+      setEditForm(buildEditFormState(merged));
+      if (merged.reviewStatus && merged.reviewStatus !== "NOT_REVIEWED") {
+        setReviewDecisionChoice(merged.reviewStatus);
       } else {
         setReviewDecisionChoice("CLEARED_FOR_HANDOFF");
       }
       setReviewNotes("");
     } catch (err) {
-      setDetailError(err?.message || "Failed to load invoice verification details.");
+      setEditForm(buildEditFormState(row));
+      setDetailError(`${err?.message || "Failed to load invoice verification details."} You can still edit and save fields below.`);
     } finally {
       setDetailLoading(false);
     }
@@ -857,7 +862,7 @@ export default function App() {
                   <FileSpreadsheet size={18} />
                 </span>
                 <div>
-                  <div style={{ fontSize: "17px", fontWeight: 700, letterSpacing: "-0.01em" }}>SmartDocs</div>
+                  <div style={{ fontSize: "17px", fontWeight: 700, letterSpacing: "-0.01em" }}>InvoiceEase</div>
                   <div style={{ fontSize: "12px", color: "var(--text-secondary)" }}>
                     City Council Accounts &amp; Invoice Verification
                   </div>
@@ -915,12 +920,10 @@ export default function App() {
                     color: "var(--accent-primary)",
                   }}
                 >
-                  <span>SmartDocs Accounts Workspace</span>
+                  <span>InvoiceEase Accounts Workspace</span>
                 </div>
 
-                <h1 style={{ margin: "14px 0 10px", fontSize: "30px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.02em" }}>
-                  Process and verify invoices with structured checks for council accounts teams.
-                </h1>
+                <h1 style={{ margin: "14px 0 10px", fontSize: "30px", lineHeight: 1.2, fontWeight: 700, letterSpacing: "-0.02em" }}>SmartEase</h1>
 
                 <p style={{ margin: "0 0 22px", fontSize: "14px", color: "var(--text-secondary)", maxWidth: "560px" }}>
                   Upload PDF and image invoices, extract key billing details, flag incomplete or mismatched entries for review, and prevent duplicate submissions before payment tracking.
@@ -991,7 +994,7 @@ export default function App() {
                   }}
                 >
                   <span style={{ fontSize: "13px", fontWeight: 600 }}>2. Field &amp; Audit Verification</span>
-                  <span className="smartdocs-outcome-badge" style={{ backgroundColor: "var(--status-clear-bg)", color: "var(--status-clear-fg)" }}>
+                  <span className="invoiceease-outcome-badge" style={{ backgroundColor: "var(--status-clear-bg)", color: "var(--status-clear-fg)" }}>
                     Clear / Review
                   </span>
                 </div>
@@ -1009,7 +1012,7 @@ export default function App() {
                   }}
                 >
                   <span style={{ fontSize: "13px", fontWeight: 600 }}>3. Duplicate Prevention</span>
-                  <span className="smartdocs-outcome-badge" style={{ backgroundColor: "var(--status-review-bg)", color: "var(--status-review-fg)" }}>
+                  <span className="invoiceease-outcome-badge" style={{ backgroundColor: "var(--status-review-bg)", color: "var(--status-review-fg)" }}>
                     Blocked
                   </span>
                 </div>
@@ -1098,11 +1101,9 @@ export default function App() {
               }}
             >
               <div>
-                <h1 style={{ margin: 0, fontSize: "24px", fontWeight: 600, letterSpacing: "-0.02em" }}>
-                  The Invoice That Almost Got Paid
-                </h1>
+                <h1 style={{ margin: 0, fontSize: "24px", fontWeight: 600, letterSpacing: "-0.02em" }}>SmartEase</h1>
                 <p style={{ margin: "4px 0 0", fontSize: "13px", color: "var(--text-secondary)" }}>
-                  SmartDocs Pre-Payment Verification Desk — Multi-currency (INR ₹ / USD $) extraction &amp; arithmetic audit before human review
+                  InvoiceEase Pre-Payment Verification Desk — Multi-currency (INR ₹ / USD $) extraction &amp; arithmetic audit before human review
                 </p>
               </div>
 
@@ -1677,7 +1678,7 @@ export default function App() {
                     </div>
                   ) : (
                     <div style={{ overflowX: "auto" }}>
-                      <table className="smartdocs-ledger-table" style={{ fontSize: "13px" }}>
+                      <table className="invoiceease-ledger-table" style={{ fontSize: "13px" }}>
                         <thead>
                           <tr style={{ backgroundColor: "var(--bg-subtle)", textAlign: "left", borderBottom: "1px solid var(--border-hairline)" }}>
                             <th style={{ padding: "10px 10px", width: "36px" }}>
@@ -1718,7 +1719,7 @@ export default function App() {
                                 </td>
                                 <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                                   <span
-                                    className="smartdocs-outcome-badge"
+                                    className="invoiceease-outcome-badge"
                                     style={{
                                       backgroundColor: badge.bg,
                                       color: badge.fg,
@@ -1756,7 +1757,7 @@ export default function App() {
                                 <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                                   <select
                                     aria-label={`Payment status for invoice ${inv?.invoiceId}`}
-                                    className="smartdocs-payment-select"
+                                    className="invoiceease-payment-select"
                                     value={inv.paymentStatus === "PAID" ? "PAID" : "NOT_PAID"}
                                     onChange={(e) => handlePaymentStatusChange(inv, e.target.value)}
                                   >
@@ -1854,10 +1855,10 @@ export default function App() {
                   </button>
                 </div>
 
-                {detailLoading && <div style={{ color: "var(--text-secondary)" }}>Loading stored invoice fields and findings...</div>}
-                {detailError && <div style={{ color: "var(--status-failed-fg)" }}>{detailError}</div>}
+                {detailLoading && <div style={{ color: "var(--text-secondary)", marginBottom: "12px" }}>Loading stored invoice fields and findings...</div>}
+                {detailError && <div style={{ color: "var(--status-failed-fg)", marginBottom: "12px" }}>{detailError}</div>}
 
-                {selectedInvoice && !detailLoading && editForm && (
+                {editForm && (
                   <div
                     style={{
                       display: "grid",
@@ -2004,7 +2005,7 @@ export default function App() {
                       }}
                     >
                       <div style={{ fontWeight: 600, fontSize: "14px" }}>
-                        Extracted Fields &amp; Line Items (Backend Re-Validated)
+                        Extracted Fields &amp; Line Items (Editable)
                       </div>
 
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
